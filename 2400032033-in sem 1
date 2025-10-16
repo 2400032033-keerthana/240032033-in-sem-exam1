@@ -1,0 +1,51 @@
+import React, { useState } from 'react';
+import ReactDOM from 'react-dom/client';
+
+// Header component
+function Header() {
+  return <h1>Welcome to My Multi-Line React App</h1>;
+}
+
+// Line component to display a text line
+function Line({ text }) {
+  return <p>{text}</p>;
+}
+
+// Main App component
+function App() {
+  const [lines, setLines] = useState([
+    'This is the first line.',
+    'Here comes the second line.',
+    'And this is the third line.',
+  ]);
+
+  // Function to add a new line
+  const addLine = () => {
+    const newLineNumber = lines.length + 1;
+    setLines([...lines, `This is line number ${newLineNumber}.`]);
+  };
+
+  return (
+    <div style={{ padding: '20px', fontFamily: 'Arial' }}>
+      <Header />
+
+      <div style={{ marginTop: '20px' }}>
+        {lines.map((line, index) => (
+          <Line key={index} text={line} />
+        ))}
+      </div>
+
+      <button
+        onClick={addLine}
+        style={{
+          marginTop: '20px',
+          padding: '10px 15px',
+          fontSize: '16px',
+          cursor: 'pointer',
+        }}
+      >
+        Add a Line
+      </button>
+    </div>
+  );
+}
